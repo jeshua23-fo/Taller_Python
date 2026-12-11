@@ -1,0 +1,117 @@
+:root {
+  --bg: #eef3f1;
+  --panel: #ffffff;
+  --text: #17231f;
+  --muted: #587068;
+  --border: #cbd8d3;
+  --accent: #1f7a5c;
+  --accent-text: #ffffff;
+  --stop: #b3392b;
+  --err: #b3261e;
+  --grid: #dbe7e2;
+  --editor-bg: #fbfdfc;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1715;
+    --panel: #17221f;
+    --text: #e4efea;
+    --muted: #93aba3;
+    --border: #2b3d37;
+    --accent: #4cc39b;
+    --accent-text: #08201a;
+    --stop: #ff8f7e;
+    --err: #ff9a8f;
+    --grid: #dbe7e2;
+    --editor-bg: #121c19;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1715;
+  --panel: #17221f;
+  --text: #e4efea;
+  --muted: #93aba3;
+  --border: #2b3d37;
+  --accent: #4cc39b;
+  --accent-text: #08201a;
+  --stop: #ff8f7e;
+  --err: #ff9a8f;
+  --grid: #dbe7e2;
+  --editor-bg: #121c19;
+  color-scheme: dark;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+}
+.wrap { max-width: 1400px; margin: 0 auto; padding: 10px 14px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+h1 { font-size: 1.2rem; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+.actions { display: flex; gap: 8px; align-items: center; }
+button {
+  font: inherit; font-weight: 600; cursor: pointer;
+  padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--panel); color: var(--text);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+button:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 3px 9px rgb(23 35 31 / 12%); }
+button:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#run { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+#stop { color: var(--stop); border-color: var(--stop); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.hint { color: var(--muted); font-size: 0.85rem; }
+main { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.label { padding: 6px 10px; font-size: 0.8rem; color: var(--muted); border-bottom: 1px solid var(--border); }
+textarea {
+  display: block; width: 100%; height: clamp(230px, calc(100vh - 290px), 480px); min-height: 230px; resize: none;
+  border: 0; padding: 10px; margin: 0;
+  background: var(--editor-bg); color: var(--text);
+  font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 14px; line-height: 1.4; tab-size: 4; white-space: pre; overflow: auto;
+}
+.stage { overflow: auto; padding: 8px; }
+#canvas {
+  position: relative; width: 100%; height: 320px; margin: 0; overflow: hidden;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: -1px -1px;
+  border: 1px solid var(--border);
+}
+#out {
+  margin: 0; padding: 8px 10px; min-height: 54px; max-height: 100px; overflow: auto;
+  white-space: pre-wrap; word-break: break-word;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 12px;
+}
+#out.err { color: var(--err); }
+.side { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); animation: appear 280ms ease-out both; }
+#canvas.maze { background-image: none; }
+#maze, #tlayer { position: absolute; left: 0; top: 0; }
+.nav { display: flex; align-items: center; gap: 8px; }
+.nav strong { min-width: 7.5em; text-align: center; }
+main > .box { animation: appear 280ms ease-out both; }
+@keyframes appear {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 760px) {
+  .wrap { padding: 8px; }
+  main { grid-template-columns: minmax(0, 1fr); }
+  textarea { height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

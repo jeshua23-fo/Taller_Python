@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Taller de turtle</title>
+<meta name="claude:search" content="Editor de código Python en el navegador para practicar con turtle, sin instalar nada. Escribes código, pulsas Ejecutar y ves el dibujo de la tortuga sobre un lienzo cuadriculado, junto con la salida de texto y los errores. Parecido a Trinket o a un playground de Python para clases.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Taller de turtle</h1>
+      <div class="hint">Ctrl + Enter ejecuta el código. Tu código se guarda en este navegador.</div>
+    </div>
+    <div class="nav">
+      <button id="prev">Anterior</button>
+      <strong id="exNum">Ejercicio 1</strong>
+      <button id="next">Siguiente</button>
+    </div>
+    <div class="actions">
+      <button id="stop" disabled>Detener</button>
+      <button id="run">Ejecutar</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="box">
+      <div class="label">Tu código en Python</div>
+      <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Editor de código"></textarea>
+    </section>
+
+    <div class="side">
+      <section class="box">
+        <div class="label" id="drawLabel">Dibujo</div>
+        <div class="stage"><div id="canvas"><canvas id="maze"></canvas><div id="tlayer"></div></div></div>
+      </section>
+      <section class="box">
+        <div class="label">Salida</div>
+        <pre id="out" aria-live="polite"></pre>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
